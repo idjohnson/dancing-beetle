@@ -1,70 +1,66 @@
-# Getting Started with Create React App
+# dancing-beetle
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The Dancing Beetle — a small React single-page application built with Create React App.
 
-## Available Scripts
+This repository contains the source for the app and a multi-stage `Dockerfile` to build and serve a production bundle using nginx.
 
-In the project directory, you can run:
+Repository: https://github.com/idjohnson/dancing-beetle
 
-### `npm start`
+DockerHub image: https://hub.docker.com/r/idjohnson/dancing-beetle-app
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Usage
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Run the app locally for development:
 
-### `npm test`
+```bash
+npm install
+npm start
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Open http://localhost:3000 to view the app.
 
-### `npm run build`
+## Build for production locally (without Docker)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm run build
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The production assets will be created in the `build/` directory.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Build and run with Docker (local)
 
-### `npm run eject`
+From the project root (where `Dockerfile` is located):
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Build the Docker image locally:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+docker build -t dancing-beetle-app:latest .
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Run the container on port 8080:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+docker run --rm -p 8080:80 dancing-beetle-app:latest
+```
 
-## Learn More
+Visit http://localhost:8080 to see the production app served by nginx.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Use the image from Docker Hub
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+A pre-built image is available at Docker Hub: `idjohnson/dancing-beetle-app:latest`.
 
-### Code Splitting
+Pull and run the latest published image:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+docker pull idjohnson/dancing-beetle-app:latest
+docker run --rm -p 8080:80 idjohnson/dancing-beetle-app:latest
+```
 
-### Analyzing the Bundle Size
+Notes:
+- Using the Docker Hub `latest` tag is convenient for quick testing and deployments, but it may be updated over time. For reproducible deployments, pin to a specific tag or digest if one is provided.
+- If you need private images or automated deployments, consider pushing tags (for example `v1.0.0`) and using those in your CI/CD or deployment manifests.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Contributing
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Contributions are welcome. Open a PR or issue on the GitHub repo.

@@ -38,7 +38,9 @@ jobs:
       with:
         context: .
         push: true
-        tags: idjohnson/dancing-beetle-app:${{ github.sha }}
+        tags: |
+          idjohnson/dancing-beetle-app:${{ github.sha }}
+          idjohnson/dancing-beetle-app:latest
         labels: ${{ steps.meta.outputs.labels }}
         cache-from: type=gha
         cache-to: type=gha,mode=max
