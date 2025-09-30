@@ -1,23 +1,25 @@
-import logo from './logo.svg';
+import React from 'react';
+import DancingBeetle from './DancingBeetle';
 import './App.css';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1 style={{
+        position: 'absolute',
+        top: '20px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        color: '#2F4F2F',
+        fontFamily: 'Courier New, monospace',
+        fontSize: '2rem',
+        textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
+        margin: 0,
+        zIndex: 1000
+      }}>
+        🎵 Dancing Pixel Beetle 🎵
+      </h1>
+      <DancingBeetle />
     </div>
   );
 }
